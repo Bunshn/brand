@@ -14,7 +14,7 @@ The one source for Bunshn's colours, fonts, radii and logo. Change them here, no
 Rust:
 
 ```toml
-bunshn-brand = { git = "https://github.com/Bunshn/brand", tag = "v0.1.0" }
+bunshn-brand = { git = "https://github.com/Bunshn/brand", tag = "v0.1.1" }
 ```
 
 Web (served by GitHub Pages from `main`):

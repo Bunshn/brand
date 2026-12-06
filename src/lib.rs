@@ -31,11 +31,11 @@ pub const BRAND: (u32, u32) = (0xB9331A, 0xFF6B47);
 
 /// Corner radii (px).
 pub mod radius {
-    pub const SM: f32 = 4.;
-    pub const MD: f32 = 6.;
-    pub const LG: f32 = 8.;
-    pub const XL: f32 = 12.;
-    pub const XXL: f32 = 16.;
+    pub const SM: u32 = 4;
+    pub const MD: u32 = 6;
+    pub const LG: u32 = 8;
+    pub const XL: u32 = 12;
+    pub const XXL: u32 = 16;
 }
 
 /// One palette as `(role, 0xRRGGBB)`; every palette lists the same roles in the same order.
