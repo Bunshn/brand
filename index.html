@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bunshn brand</title>
+<meta name="description" content="Bunshn's colours, type, logo and web components, and how to use them.">
+<link rel="icon" href="logo/bunshn.svg" type="image/svg+xml">
+<link rel="stylesheet" href="brand.css">
+<style>
+  section { padding: 40px 0 8px; }
+  .grid { list-style: none; padding: 0; margin: 0 0 1em; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .swatches li { font: .8rem var(--bunshn-font-mono); }
+  .swatches li::before { content: ""; display: block; height: 48px; margin-bottom: 6px; background: var(--c); border: 1px solid var(--bunshn-input); border-radius: var(--bunshn-radius-lg); }
+  .radii li { font: .8rem var(--bunshn-font-mono); padding: 14px; background: var(--bunshn-card); border: 1px solid var(--bunshn-input); }
+  .logos { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; margin-bottom: 1em; }
+  .type p { margin: 0 0 .3em; color: var(--bunshn-heading); }
+  .dark { color-scheme: dark; background: var(--bunshn-background); color: var(--bunshn-foreground); padding: 20px; border-radius: var(--bunshn-radius-xl); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://bunshn.dev/" aria-label="Bunshn home"><img src="logo/bunshn.svg" alt="" width="28" height="28">bunshn</a>
+    <nav aria-label="Main">
+      <a href="#colour">Colour</a>
+      <a href="#type">Type</a>
+      <a href="#components">Components</a>
+      <a href="https://github.com/Bunshn/brand">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h1>Bunshn brand</h1>
+    <p class="lede">Colours, type, logo and web components for every Bunshn page and app. This page is built with nothing but <code>brand.css</code>, so what you see is what you get.</p>
+<pre><code>&lt;link rel="icon" href="https://bunshn.dev/brand/logo/bunshn.svg" type="image/svg+xml"&gt;
+&lt;link rel="stylesheet" href="https://bunshn.dev/brand/brand.css"&gt;</code></pre>
+    <p>That is all a website or docs page needs. Want only the variables and fonts, with no element styles? Link <code>tokens.css</code> instead.</p>
+  </section>
+
+  <section id="logo">
+    <h2>Logo</h2>
+    <p>A prompt chevron and its two clones (分身, "body double": one you, many agents) on an ink tile. Lowercase <strong>bunshn</strong> beside the mark; "Bunshn" in running text.</p>
+    <div class="logos">
+      <img src="logo/bunshn.svg" alt="Bunshn mark" width="96" height="96">
+      <img src="logo/bunshn-small.svg" alt="Bunshn mark, small cut" width="24" height="24">
+      <a class="brand" href="#logo"><img src="logo/bunshn.svg" alt="" width="28" height="28">bunshn</a>
+    </div>
+    <table>
+      <tr><th>File</th><th>Use</th></tr>
+      <tr><td><code>logo/bunshn.svg</code></td><td>32 px and up: favicons, headers, social cards</td></tr>
+      <tr><td><code>logo/bunshn-small.svg</code></td><td>16 to 24 px: flat colours, thicker strokes</td></tr>
+      <tr><td><code>logo/bunshn.ico</code>, <code>logo/bunshn-256.png</code></td><td>Windows app icon, raster fallbacks</td></tr>
+    </table>
+  </section>
+
+  <section id="colour">
+    <h2>Colour</h2>
+    <p>Vermilion on Catppuccin ink: Latte in light mode, Mocha in dark. Every colour is a role, available as <code>var(--bunshn-<em>role</em>)</code>, and follows the page's <code>color-scheme</code>. Use <code>brand</code> for links and calls to action; <code>primary</code> is the app's selection blue.</p>
+    <ul class="grid swatches">
+        <li style="--c: var(--bunshn-background)">background</li>
+        <li style="--c: var(--bunshn-foreground)">foreground</li>
+        <li style="--c: var(--bunshn-card)">card</li>
+        <li style="--c: var(--bunshn-popover)">popover</li>
+        <li style="--c: var(--bunshn-primary)">primary</li>
+        <li style="--c: var(--bunshn-primary-fg)">primary-fg</li>
+        <li style="--c: var(--bunshn-muted)">muted</li>
+        <li style="--c: var(--bunshn-muted-fg)">muted-fg</li>
+        <li style="--c: var(--bunshn-accent)">accent</li>
+        <li style="--c: var(--bunshn-border)">border</li>
+        <li style="--c: var(--bunshn-input)">input</li>
+        <li style="--c: var(--bunshn-sidebar)">sidebar</li>
+        <li style="--c: var(--bunshn-message-surface)">message-surface</li>
+        <li style="--c: var(--bunshn-code-bg)">code-bg</li>
+        <li style="--c: var(--bunshn-error)">error</li>
+        <li style="--c: var(--bunshn-error-fg)">error-fg</li>
+        <li style="--c: var(--bunshn-success)">success</li>
+        <li style="--c: var(--bunshn-success-fg)">success-fg</li>
+        <li style="--c: var(--bunshn-warning)">warning</li>
+        <li style="--c: var(--bunshn-warning-fg)">warning-fg</li>
+        <li style="--c: var(--bunshn-info)">info</li>
+        <li style="--c: var(--bunshn-info-fg)">info-fg</li>
+        <li style="--c: var(--bunshn-terminal-cursor)">terminal-cursor</li>
+        <li style="--c: var(--bunshn-brand)">brand</li>
+    </ul>
+    <div class="dark">
+      <p>Force a scheme on any element with <code>color-scheme: dark</code> (or <code>light</code>); the tokens inside follow it.</p>
+      <ul class="grid swatches" aria-label="Dark samples">
+        <li style="--c: var(--bunshn-brand)">brand</li>
+        <li style="--c: var(--bunshn-primary)">primary</li>
+        <li style="--c: var(--bunshn-card)">card</li>
+        <li style="--c: var(--bunshn-success)">success</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="type" class="type">
+    <h2>Type</h2>
+    <p style="font-size:2rem;font-weight:600">Inter for interface and prose</p>
+    <p>Regular 400: one you, many agents.</p>
+    <p style="font-weight:500">Medium 500: one you, many agents.</p>
+    <p style="font-weight:600">SemiBold 600: one you, many agents.</p>
+    <p style="font-family:var(--bunshn-font-mono)">JetBrains Mono for code, terminals and labels: cargo run -p bunshn-desktop</p>
+    <p class="lede">Both are served from this repo as woff2: <code>var(--bunshn-font-sans)</code> and <code>var(--bunshn-font-mono)</code>.</p>
+  </section>
+
+  <section id="radius">
+    <h2>Radius</h2>
+    <ul class="grid radii">
+      <li style="border-radius: var(--bunshn-radius-sm)">sm 4</li>
+      <li style="border-radius: var(--bunshn-radius-md)">md 6</li>
+      <li style="border-radius: var(--bunshn-radius-lg)">lg 8</li>
+      <li style="border-radius: var(--bunshn-radius-xl)">xl 12</li>
+      <li style="border-radius: var(--bunshn-radius-2xl)">2xl 16</li>
+    </ul>
+  </section>
+
+  <section id="components">
+    <h2>Components</h2>
+    <p>Classes from <code>brand.css</code>. The sticky header and the footer of this page are <code>header.top</code> and <code>footer</code>.</p>
+    <h3>Buttons</h3>
+    <div class="btns" style="margin-bottom:1.5em">
+      <a class="btn primary" href="#components">.btn.primary</a>
+      <a class="btn" href="#components">.btn</a>
+    </div>
+    <h3>Code and terminal</h3>
+    <p>Inline <code>code</code>, a <code>&lt;pre&gt;</code> block, and <code>pre.term</code> for an always-dark terminal.</p>
+<pre><code>fn main() { println!("one you, many agents"); }</code></pre>
+<pre class="term"><code><span class="p">$ </span>git clone https://github.com/Bunshn/bunshn
+<span class="p">$ </span>cargo build --release</code></pre>
+    <h3>Prose</h3>
+    <div class="prose">
+      <p>Wrap docs and other long-form text in <code>.prose</code> for a readable measure. Headings, lists, tables, rules and quotes are styled already.</p>
+      <blockquote><p>Notes and asides go in a blockquote.</p></blockquote>
+      <ul><li>Lists keep the default markers.</li><li>Links are <a href="#components">brand vermilion</a>.</li></ul>
+    </div>
+    <h3>Page skeleton</h3>
+<pre><code>&lt;header class="top"&gt;&lt;div class="wrap"&gt;
+  &lt;a class="brand" href="/"&gt;&lt;img src="https://bunshn.dev/brand/logo/bunshn.svg" alt="" width="28" height="28"&gt;bunshn&lt;/a&gt;
+  &lt;nav aria-label="Main"&gt;&lt;a href="/docs/" aria-current="page"&gt;Docs&lt;/a&gt;&lt;/nav&gt;
+&lt;/div&gt;&lt;/header&gt;
+&lt;main class="wrap prose"&gt; … &lt;/main&gt;
+&lt;footer&gt;&lt;div class="wrap"&gt;&lt;span&gt;© Bunshn contributors&lt;/span&gt;&lt;nav aria-label="Footer"&gt; … &lt;/nav&gt;&lt;/div&gt;&lt;/footer&gt;</code></pre>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Bunshn contributors · MIT or Apache-2.0 · fonts SIL OFL 1.1</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/Bunshn/brand">Source</a>
+      <a href="tokens.css">tokens.css</a>
+      <a href="brand.css">brand.css</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

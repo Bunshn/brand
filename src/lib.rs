@@ -158,7 +158,7 @@ pub fn css() -> String {
         for (weight, style) in [(400, "Regular"), (500, "Medium"), (600, "SemiBold")] {
             let _ = writeln!(
                 s,
-                "@font-face {{ font-family: \"{family}\"; font-weight: {weight}; font-display: swap; src: url(fonts/{file}-{style}.ttf) format(\"truetype\"); }}"
+                "@font-face {{ font-family: \"{family}\"; font-weight: {weight}; font-display: swap; src: url(fonts/{file}-{style}.woff2) format(\"woff2\"); }}"
             );
         }
     }

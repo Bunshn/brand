@@ -1,39 +1,45 @@
 # Bunshn brand
 
-The one source for Bunshn's colours, fonts, radii and logo. Change them here, nowhere else.
+The one source for Bunshn's colours, fonts, logo and web styling: website, docs and the app.
+Change them here, nowhere else. Live guide: **<https://bunshn.dev/brand/>**
 
-| What | Where |
-|---|---|
-| Palettes (Catppuccin Latte/Mocha, Neutral light/dark), brand orange, radii, font names | `src/lib.rs` |
-| The same tokens for the web, as `--bunshn-*` custom properties | `tokens.css` (generated) |
-| Inter and JetBrains Mono (OFL) | `fonts/` |
-| The mark: SVG, small cut, `.ico`, 256 px PNG | `logo/` |
+## Websites and docs
 
-## Use
+```html
+<link rel="icon" href="https://bunshn.dev/brand/logo/bunshn.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://bunshn.dev/brand/brand.css">
+```
 
-Rust:
+`brand.css` styles base elements, prose (`.prose`), code and terminals (`pre`, `pre.term`), the
+header (`header.top`, `.brand`), buttons (`.btn`, `.btn.primary`) and the footer. A page adds only
+its own layout on top, using `var(--bunshn-*)`. For the variables and fonts alone, link
+`tokens.css` instead. Served by GitHub Pages from `main`, so a push here restyles every page.
+
+## The app (Rust)
 
 ```toml
 bunshn-brand = { git = "https://github.com/Bunshn/brand", tag = "v0.1.1" }
 ```
 
-Web (served by GitHub Pages from `main`):
+Palettes, font bytes, radii and the logo as constants (`src/lib.rs`).
 
-```html
-<link rel="stylesheet" href="https://bunshn.dev/brand/tokens.css">
-```
+## What is where
 
-```css
-body { background: var(--bunshn-background); color: var(--bunshn-foreground); font-family: var(--bunshn-font-sans); }
-```
+| What | Where |
+|---|---|
+| Web styling: elements, prose, components | `brand.css` |
+| Tokens as `--bunshn-*` custom properties and `@font-face` | `tokens.css` (generated) |
+| Token values: palettes (Catppuccin Latte/Mocha, Neutral), brand vermilion, radii, font names | `src/lib.rs` |
+| Inter and JetBrains Mono (OFL): woff2 for the web, ttf for the app | `fonts/` |
+| The mark: SVG, small cut, `.ico`, 256 px PNG | `logo/` |
+| The brand guide page | `index.html` |
 
-Colours use `light-dark()`, so they follow the page's `color-scheme`.
+## Change something
 
-## Change a token
-
-1. Edit `src/lib.rs`.
-2. `BLESS=1 cargo test` regenerates `tokens.css`; plain `cargo test` fails while it is stale.
-3. Commit. The web picks it up on push; Rust consumers after a new tag and a bump of theirs.
+- **A colour, radius or font name**: edit `src/lib.rs`, run `BLESS=1 cargo test` to regenerate
+  `tokens.css` (plain `cargo test` fails while it is stale), commit and push. The web updates on
+  push; the app after a new tag and a bump of its dependency.
+- **Web styling**: edit `brand.css`, check `index.html` in a browser, push.
 
 ## Licence
 

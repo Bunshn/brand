@@ -1,0 +1,65 @@
+/* Bunshn web styling: one stylesheet for the website, the docs and any other Bunshn page.
+   Base elements, prose and the shared components (header, buttons, code, footer), all drawn
+   from the --bunshn-* tokens of tokens.css. Page-specific layout stays in the page's own CSS. */
+@import url(tokens.css);
+
+:root {
+  --bunshn-heading: light-dark(#1E1E2E, var(--bunshn-foreground));
+  --bunshn-wrap: 1120px;
+  font: 17px/1.6 var(--bunshn-font-sans);
+}
+
+/* base */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bunshn-background); color: var(--bunshn-foreground); }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--bunshn-brand); }
+h1, h2, h3 { color: var(--bunshn-heading); line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.02em; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); }
+h3 { font-size: 1.05rem; letter-spacing: 0; }
+p { margin: 0 0 1em; }
+hr { border: 0; border-top: 1px solid var(--bunshn-border); margin: 2em 0; }
+:focus-visible { outline: 2px solid var(--bunshn-brand); outline-offset: 3px; border-radius: var(--bunshn-radius-sm); }
+
+.wrap { max-width: var(--bunshn-wrap); margin: 0 auto; padding: 0 16px; }
+.lede { font-size: 1.15rem; color: var(--bunshn-muted-fg); max-width: 40em; }
+
+/* code */
+code, pre { font-family: var(--bunshn-font-mono); font-size: .88em; }
+:not(pre) > code { background: var(--bunshn-code-bg); padding: .1em .35em; border-radius: var(--bunshn-radius-sm); }
+pre { background: var(--bunshn-code-bg); color: var(--bunshn-foreground); border: 1px solid var(--bunshn-border); border-radius: var(--bunshn-radius-xl); padding: 18px 22px; overflow-x: auto; margin: 0 0 1em; }
+/* A terminal: always dark. Mark the prompt with <span class="p">. */
+.term { color-scheme: dark; line-height: 1.8; }
+.term .p { color: var(--bunshn-brand); user-select: none; }
+
+/* prose: docs and other long-form text */
+.prose { max-width: 46em; }
+.prose h2 { font-size: 1.5rem; margin-top: 2em; }
+.prose h3 { margin-top: 1.6em; }
+.prose li { margin: .25em 0; }
+blockquote { margin: 0 0 1em; padding: 2px 16px; border-left: 3px solid var(--bunshn-brand); color: var(--bunshn-muted-fg); }
+table { border-collapse: collapse; margin: 0 0 1em; display: block; overflow-x: auto; }
+th, td { text-align: left; padding: 8px 14px 8px 0; border-bottom: 1px solid var(--bunshn-border); vertical-align: top; }
+th { color: var(--bunshn-heading); font-weight: 600; }
+
+/* header: <header class="top"><div class="wrap"><a class="brand">…</a><nav>…</nav></div></header> */
+.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bunshn-background) 85%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--bunshn-border); }
+.top .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--bunshn-heading); text-decoration: none; font-size: 1.1rem; }
+.top nav { margin-left: auto; display: flex; gap: 22px; }
+.top nav a { color: var(--bunshn-muted-fg); text-decoration: none; font-size: .95rem; }
+.top nav a:hover, .top nav a[aria-current] { color: var(--bunshn-heading); }
+@media (max-width: 640px) { .top nav a:not(:last-child) { display: none; } }
+
+/* buttons */
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; padding: 10px 20px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 1px solid var(--bunshn-border); color: var(--bunshn-heading); background: var(--bunshn-popover); }
+.btn.primary { background: var(--bunshn-brand); border-color: var(--bunshn-brand); color: var(--bunshn-primary-fg); }
+.btn:hover { filter: brightness(1.08); }
+
+/* footer */
+footer { border-top: 1px solid var(--bunshn-border); padding: 32px 0; color: var(--bunshn-muted-fg); font-size: .9rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+footer nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 20px; }
+footer a { color: var(--bunshn-muted-fg); }

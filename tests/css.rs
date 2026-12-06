@@ -22,3 +22,12 @@ fn palettes_share_roles() {
         assert!(p.iter().map(|r| r.0).eq(LATTE.iter().map(|r| r.0)));
     }
 }
+
+/// The brand guide shows a swatch for every role.
+#[test]
+fn guide_shows_every_role() {
+    let page = include_str!("../index.html");
+    for (role, _) in bunshn_brand::LATTE {
+        assert!(page.contains(&format!("var(--bunshn-{role})")), "{role}");
+    }
+}
