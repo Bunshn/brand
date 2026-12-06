@@ -1,0 +1,8 @@
+[package]
+name = "bunshn-brand"
+version = "0.1.0"
+license = "MIT OR Apache-2.0"
+description = "Bunshn colours, fonts, radii and logo, shared by every Bunshn repo"
+repository = "https://github.com/Bunshn/brand"
+publish = false
+edition = "2024"

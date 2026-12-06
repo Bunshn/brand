@@ -1,0 +1,41 @@
+/* Generated from src/lib.rs by `BLESS=1 cargo test`. Do not edit. */
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url(fonts/Inter-Regular.ttf) format("truetype"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url(fonts/Inter-Medium.ttf) format("truetype"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url(fonts/Inter-SemiBold.ttf) format("truetype"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url(fonts/JetBrainsMono-Regular.ttf) format("truetype"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 500; font-display: swap; src: url(fonts/JetBrainsMono-Medium.ttf) format("truetype"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 600; font-display: swap; src: url(fonts/JetBrainsMono-SemiBold.ttf) format("truetype"); }
+:root {
+  color-scheme: light dark;
+  --bunshn-background: light-dark(#EFF1F5, #1E1E2E);
+  --bunshn-foreground: light-dark(#4C4F69, #CDD6F4);
+  --bunshn-card: light-dark(#E6E9EF, #181825);
+  --bunshn-popover: light-dark(#E6E9EF, #181825);
+  --bunshn-primary: light-dark(#1E66F5, #89B4FA);
+  --bunshn-primary-fg: light-dark(#EFF1F5, #11111B);
+  --bunshn-muted: light-dark(#E6E9EF, #181825);
+  --bunshn-muted-fg: light-dark(#6C6F85, #A6ADC8);
+  --bunshn-accent: light-dark(#CCD0DA, #313244);
+  --bunshn-border: light-dark(#CCD0DA, #313244);
+  --bunshn-input: light-dark(#BCC0CC, #45475A);
+  --bunshn-sidebar: light-dark(#E6E9EF, #181825);
+  --bunshn-message-surface: light-dark(#CCD0DA, #313244);
+  --bunshn-code-bg: light-dark(#DCE0E8, #11111B);
+  --bunshn-error: light-dark(#D20F39, #F38BA8);
+  --bunshn-error-fg: light-dark(#D20F39, #F38BA8);
+  --bunshn-success: light-dark(#40A02B, #A6E3A1);
+  --bunshn-success-fg: light-dark(#40A02B, #A6E3A1);
+  --bunshn-warning: light-dark(#DF8E1D, #F9E2AF);
+  --bunshn-warning-fg: light-dark(#FE640B, #FAB387);
+  --bunshn-info: light-dark(#209FB5, #74C7EC);
+  --bunshn-info-fg: light-dark(#1E66F5, #89B4FA);
+  --bunshn-terminal-cursor: light-dark(#DC8A78, #F5E0DC);
+  --bunshn-brand: light-dark(#B9331A, #FF6B47);
+  --bunshn-font-sans: "Inter", system-ui, sans-serif;
+  --bunshn-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --bunshn-radius-sm: 4px;
+  --bunshn-radius-md: 6px;
+  --bunshn-radius-lg: 8px;
+  --bunshn-radius-xl: 12px;
+  --bunshn-radius-2xl: 16px;
+}
